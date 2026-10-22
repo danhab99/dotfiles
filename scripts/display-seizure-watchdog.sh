@@ -148,14 +148,10 @@ active_monitor_count() {
   for d in /sys/class/drm/card*-*/enabled; do
     [ -r "$d" ] || continue
     case "$(basename "$(dirname "$d")")" in
-      card*-eDP-*|card*-Writeback-*) continue ;;
+      card*-Writeback-*) continue ;;
     esac
     [ "$(cat "$d" 2>/dev/null)" = "enabled" ] && n=$((n + 1))
   done
-  # Undocked laptop: eDP alone still needs a bar.
-  if [ "${n}" -eq 0 ] && edp_enabled; then
-    n=1
-  fi
   echo "${n}"
 }
 
