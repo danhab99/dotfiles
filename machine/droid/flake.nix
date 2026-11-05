@@ -18,6 +18,7 @@
     blank.url = path:../../subflakes/blank;
     changelog.url = path:../../subflakes/changelog;
     cli-notes.url = path:../../subflakes/cli-notes;
+    comfyui.url = path:../../subflakes/comfyui;
     csharp.url = path:../../subflakes/csharp;
     cursor.url = path:../../subflakes/cursor;
     default.url = path:../../subflakes/default;

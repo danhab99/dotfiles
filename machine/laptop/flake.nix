@@ -14,6 +14,7 @@
     blank.url = "path:../../subflakes/blank";
     changelog.url = "path:../../subflakes/changelog";
     cli-notes.url = "path:../../subflakes/cli-notes";
+    comfyui.url = "path:../../subflakes/comfyui";
     csharp.url = "path:../../subflakes/csharp";
     default.url = "path:../../subflakes/default";
     docker.url = "path:../../subflakes/docker";
