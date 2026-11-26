@@ -148,6 +148,51 @@
             enable = true;
             dataDir = "/data/comfyui";
             enableGpu = true;
+            # Z-Image Turbo (text-to-image template). Hashes are the HF LFS sha256s.
+            models =
+              let
+                zimg = path: "https://huggingface.co/Comfy-Org/Z-Image-Turbo/resolve/main/split_files/${path}";
+              in
+              [
+                {
+                  name = "z_image_turbo_bf16.safetensors";
+                  url = zimg "diffusion_models/z_image_turbo_bf16.safetensors";
+                  hash = "sha256-JAdhMFC4Cf/f8YpKyZr4Pqa5VEPs69+A4GSnnIJVdKY=";
+                  installPaths = "diffusion_models";
+                }
+                {
+                  name = "qwen_3_4b.safetensors";
+                  url = zimg "text_encoders/qwen_3_4b.safetensors";
+                  hash = "sha256-bGcUmFc6wvelUBUCzM6NKwjqbKL2YcRY5wjzazbt/Fo=";
+                  installPaths = "text_encoders";
+                }
+                {
+                  name = "ae.safetensors";
+                  url = zimg "vae/ae.safetensors";
+                  hash = "sha256-r8jignLNFds5GbrNtpGM6cHtIulssSxNXtD7qCNSnjg=";
+                  installPaths = "vae";
+                }
+
+                # Qwen Image Edit 2511 (image-edit template)
+                {
+                  name = "qwen_image_edit_2511_bf16.safetensors";
+                  url = "https://huggingface.co/Comfy-Org/Qwen-Image-Edit_ComfyUI/resolve/main/split_files/diffusion_models/qwen_image_edit_2511_bf16.safetensors";
+                  hash = "sha256-rkLZJ7X6xPJ4uaiUVUxyfmGXJ6Y2IpdvLZViW+S84Iw=";
+                  installPaths = "diffusion_models";
+                }
+                {
+                  name = "qwen_2.5_vl_7b_fp8_scaled.safetensors";
+                  url = "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors";
+                  hash = "sha256-y1Y22FKg6mqQdasb70lsDbeu8TwCNQVx44iuqVnFwLQ=";
+                  installPaths = "text_encoders";
+                }
+                {
+                  name = "qwen_image_vae.safetensors";
+                  url = "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/vae/qwen_image_vae.safetensors";
+                  hash = "sha256-pwWA8CE+Z5Z+6clfBbtADo+wgwfgF6kkvzRBIj4CPR8=";
+                  installPaths = "vae";
+                }
+              ];
           };
           ollama = {
             enable = true;

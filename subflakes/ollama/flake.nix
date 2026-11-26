@@ -3,6 +3,8 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    # Pinned: crewai 1.15.18 breaks against nixpkgs 0490633 (aiosqlite 0.22, newer a2a/mcp APIs).
+    nixpkgs-crewai.url = "github:nixos/nixpkgs/6510408d147d8c5e6d76043e899e9251756f6a75";
   };
 
   outputs = inputs: import ../output.nix inputs {
@@ -33,13 +35,14 @@
       , pkgs
       , lib
       , config
+      , nixpkgs-crewai
       , ...
       }:
       {
         packages = with pkgs; [
           aichat
           argc
-          crewai
+          (import nixpkgs-crewai { inherit (pkgs) system; }).crewai
         ];
 
         nixos = {
