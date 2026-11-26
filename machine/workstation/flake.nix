@@ -332,6 +332,7 @@
           claude.enable = true;
           nightshift.enable = true;
           cursor.enable = true;
+          duh.enable = true;
 
           all-packages.enable = true;
           nixos-packages.enable = true;

@@ -47,6 +47,70 @@
       },
       "parent": []
     },
+    "appimage-type2-runtime": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1792442122,
+        "narHash": "sha256-OSwpZKe+r67kXGaSlYsIYRljmjnsxd7fHul62GwMUrA=",
+        "owner": "appimage",
+        "repo": "type2-runtime",
+        "rev": "fedfad51acc2860b2916a1eef32ba4a500ff31ef",
+        "type": "github"
+      },
+      "original": {
+        "owner": "appimage",
+        "repo": "type2-runtime",
+        "type": "github"
+      }
+    },
+    "appimage-type2-runtime_2": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1792442122,
+        "narHash": "sha256-OSwpZKe+r67kXGaSlYsIYRljmjnsxd7fHul62GwMUrA=",
+        "owner": "appimage",
+        "repo": "type2-runtime",
+        "rev": "fedfad51acc2860b2916a1eef32ba4a500ff31ef",
+        "type": "github"
+      },
+      "original": {
+        "owner": "appimage",
+        "repo": "type2-runtime",
+        "type": "github"
+      }
+    },
+    "appimagecrafters-appimage-runtime": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1652289700,
+        "narHash": "sha256-uxQBDy/JA7uEboTOUmGaZ2FAKY/0dQ9c0A0N8+J+a7I=",
+        "owner": "appimagecrafters",
+        "repo": "appimage-runtime",
+        "rev": "6500a1ef68e039caba2ebab1c7ed74c2ea9e67a5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "appimagecrafters",
+        "repo": "appimage-runtime",
+        "type": "github"
+      }
+    },
+    "appimagecrafters-appimage-runtime_2": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1652289700,
+        "narHash": "sha256-uxQBDy/JA7uEboTOUmGaZ2FAKY/0dQ9c0A0N8+J+a7I=",
+        "owner": "appimagecrafters",
+        "repo": "appimage-runtime",
+        "rev": "6500a1ef68e039caba2ebab1c7ed74c2ea9e67a5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "appimagecrafters",
+        "repo": "appimage-runtime",
+        "type": "github"
+      }
+    },
     "atop": {
       "inputs": {
         "nixpkgs": "nixpkgs_3"
@@ -317,15 +381,16 @@
     "duh_2": {
       "inputs": {
         "flake-utils": "flake-utils",
+        "nix-appimage": "nix-appimage",
         "nixpkgs": "nixpkgs_20",
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1782272958,
-        "narHash": "sha256-Gb9EpBlqWV/hUtPd81msREfVrDeR5nVv2lr3SMKc4D8=",
+        "lastModified": 1795671396,
+        "narHash": "sha256-E1ArAdnxHrOf4R3gnBJcfY1+KcRcyzLeYbzT2uYD6Us=",
         "owner": "danhab99",
         "repo": "duh",
-        "rev": "d8599d10435d4ef880433daa7e911f12c537fd40",
+        "rev": "7458a7145cc6bd39cc5ee3375ee8350670f0e1a5",
         "type": "github"
       },
       "original": {
@@ -338,15 +403,16 @@
     "duh_3": {
       "inputs": {
         "flake-utils": "flake-utils_4",
+        "nix-appimage": "nix-appimage_2",
         "nixpkgs": "nixpkgs_49",
         "rust-overlay": "rust-overlay_3"
       },
       "locked": {
-        "lastModified": 1782272958,
-        "narHash": "sha256-Gb9EpBlqWV/hUtPd81msREfVrDeR5nVv2lr3SMKc4D8=",
+        "lastModified": 1795671396,
+        "narHash": "sha256-E1ArAdnxHrOf4R3gnBJcfY1+KcRcyzLeYbzT2uYD6Us=",
         "owner": "danhab99",
         "repo": "duh",
-        "rev": "d8599d10435d4ef880433daa7e911f12c537fd40",
+        "rev": "7458a7145cc6bd39cc5ee3375ee8350670f0e1a5",
         "type": "github"
       },
       "original": {
@@ -452,6 +518,38 @@
       }
     },
     "flake-compat_2": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1767039857,
+        "narHash": "sha256-vNpUSpF5Nuw8xvDLj2KCwwksIbjua2LZCqhV1LNRDns=",
+        "owner": "nixos",
+        "repo": "flake-compat",
+        "rev": "5edf11c44bc78a0d334f6334cdaf7d60d732daab",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "repo": "flake-compat",
+        "type": "github"
+      }
+    },
+    "flake-compat_3": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1767039857,
+        "narHash": "sha256-vNpUSpF5Nuw8xvDLj2KCwwksIbjua2LZCqhV1LNRDns=",
+        "owner": "nixos",
+        "repo": "flake-compat",
+        "rev": "5edf11c44bc78a0d334f6334cdaf7d60d732daab",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "repo": "flake-compat",
+        "type": "github"
+      }
+    },
+    "flake-compat_4": {
       "flake": false,
       "locked": {
         "lastModified": 1767039857,
@@ -1089,6 +1187,68 @@
       },
       "parent": []
     },
+    "nix-appimage": {
+      "inputs": {
+        "appimage-type2-runtime": "appimage-type2-runtime",
+        "appimagecrafters-appimage-runtime": "appimagecrafters-appimage-runtime",
+        "flake-compat": "flake-compat_2",
+        "flake-utils": [
+          "duh",
+          "duh",
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "duh",
+          "duh",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794827519,
+        "narHash": "sha256-Gr/EAWvEy6D4a7xRrj7YKE/kWqTD1zXwgefKcyv2mxE=",
+        "owner": "ralismark",
+        "repo": "nix-appimage",
+        "rev": "6cdc3f8faa6e37ba2c5d745803b16125688b6b88",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ralismark",
+        "repo": "nix-appimage",
+        "rev": "6cdc3f8faa6e37ba2c5d745803b16125688b6b88",
+        "type": "github"
+      }
+    },
+    "nix-appimage_2": {
+      "inputs": {
+        "appimage-type2-runtime": "appimage-type2-runtime_2",
+        "appimagecrafters-appimage-runtime": "appimagecrafters-appimage-runtime_2",
+        "flake-compat": "flake-compat_3",
+        "flake-utils": [
+          "my-packages",
+          "duh",
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "my-packages",
+          "duh",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794827519,
+        "narHash": "sha256-Gr/EAWvEy6D4a7xRrj7YKE/kWqTD1zXwgefKcyv2mxE=",
+        "owner": "ralismark",
+        "repo": "nix-appimage",
+        "rev": "6cdc3f8faa6e37ba2c5d745803b16125688b6b88",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ralismark",
+        "repo": "nix-appimage",
+        "rev": "6cdc3f8faa6e37ba2c5d745803b16125688b6b88",
+        "type": "github"
+      }
+    },
     "nix-openclaw-tools": {
       "inputs": {
         "nixpkgs": "nixpkgs_66"
@@ -1131,7 +1291,7 @@
     },
     "nixos-cli_2": {
       "inputs": {
-        "flake-compat": "flake-compat_2",
+        "flake-compat": "flake-compat_4",
         "flake-parts": "flake-parts_4",
         "nixpkgs": "nixpkgs_58",
         "optnix": "optnix_2"

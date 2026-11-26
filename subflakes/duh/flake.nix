@@ -13,7 +13,8 @@
       { pkgs, duh, ... }:
       {
         packages = with pkgs; [
-          duh.packages.x86_64-linux.duh
+          duh.packages.${pkgs.system}.duh # `duh`
+          duh.packages.${pkgs.system}.studio # `duh-studio`
         ];
 
         homeManager = { };
