@@ -91,7 +91,6 @@
               plugins = [
                 "git"
                 "docker"
-                "github"
                 "lol"
                 "node"
                 "pip"

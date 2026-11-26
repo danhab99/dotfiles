@@ -26,7 +26,7 @@
       ];
       kernelModules = [ ];
       systemd.dbus.enable = false;
-      systemd.enable = false;
+      # systemd.enable = false;
     };
 
     kernelModules = [ "kvm-intel" ];
