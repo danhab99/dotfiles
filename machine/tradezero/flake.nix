@@ -74,7 +74,6 @@
     secrets.url = "path:../../subflakes/secrets";
     shimeji.url = "path:../../subflakes/shimeji";
     slack.url = "path:../../subflakes/slack";
-    smartgit.url = "path:../../subflakes/smartgit";
     soulseek.url = "path:../../subflakes/soulseek";
     ssh.url = "path:../../subflakes/ssh";
     steam.url = "path:../../subflakes/steam";
@@ -242,7 +241,6 @@
           virtualbox.enable = true;
           slack.enable = true;
           cursor.enable = true;
-          smartgit.enable = true;
           opencode.enable = true;
           gitlab.enable = true;
           kvm-switch.enable = true;
