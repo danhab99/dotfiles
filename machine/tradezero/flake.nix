@@ -209,6 +209,14 @@
             # over raw C270). Capture is pinned to the C270 so AEC does not loop.
             enableEchoCancel = true;
             echoCancelCaptureTarget = "alsa_input.usb-046d_C270_HD_WEBCAM_B238AF60-02.mono-fallback";
+            # Never usable at the desk: built-in laptop mic and the dock's own
+            # mic jack. Fewer phantom "which mic?" choices in Teams/Firefox.
+            # Buds (bluez_input, priority 2500) and echo_cancel.source (2300)
+            # are the only mics apps should ever see here.
+            disabledSourceMatches = [
+              "~alsa_input.pci-.*"
+              "~alsa_input.usb-Lenovo_.*"
+            ];
           };
           obs.enable = true;
           nightshift.enable = true;

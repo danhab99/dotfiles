@@ -59,6 +59,9 @@ let
         boot.tmp.cleanOnBoot = true;
 
         system.stateVersion = "24.05";
+        # Lets `nixos-version --configuration-revision` answer "is this actually
+        # deployed" without having to cross-reference git log against build timestamps.
+        system.configurationRevision = inputs.self.dirtyRev or inputs.self.rev or "unknown";
       };
     };
 

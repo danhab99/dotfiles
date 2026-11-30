@@ -25,6 +25,20 @@
               enabled, the cancelled virtual source ranks above this.
             '';
           };
+          # Mics that must never be offered to applications, full stop (e.g. a
+          # built-in laptop mic you never want picked over the desk mic).
+          # WirePlumber node.name matches (supports ~ glob). Unlike
+          # preferredSourceMatch this fully disables the node: it will not
+          # exist, so it cannot be an echo-cancel capture target either.
+          disabledSourceMatches = mkOption {
+            type = types.listOf types.str;
+            default = [ ];
+            example = [ "~alsa_input.pci-.*" ];
+            description = ''
+              Microphones hidden from every app's device picker. Use for
+              hardware you never intend to record from.
+            '';
+          };
           enableEchoCancel = mkEnableOption "PipeWire WebRTC acoustic echo cancellation";
           # Exact hardware mic node.name that AEC listens to (not a glob).
           echoCancelCaptureTarget = mkOption {
@@ -97,6 +111,17 @@
           };
         };
 
+        disabledSourceConfig = lib.optionalAttrs (cfg.disabledSourceMatches != [ ]) {
+          "54-disabled-sources" = {
+            "monitor.alsa.rules" = map
+              (match: {
+                matches = [{ "node.name" = match; }];
+                actions.update-props."node.disabled" = true;
+              })
+              cfg.disabledSourceMatches;
+          };
+        };
+
         bluetoothPriorityConfig = lib.optionalAttrs cfg.enableBluetooth {
           "53-prefer-bluetooth" = {
             "monitor.bluez.rules" = [
@@ -150,6 +175,13 @@
                       "media.class" = "Stream/Input/Audio";
                     } // lib.optionalAttrs (cfg.echoCancelCaptureTarget != null) {
                       "node.target" = cfg.echoCancelCaptureTarget;
+                      # If the target mic vanishes (unplugged, re-enumerated by
+                      # a different dock), stay unlinked instead of silently
+                      # capturing from whatever happens to be default — a
+                      # cancelled mic quietly fed by the wrong hardware is
+                      # worse than one that visibly produces no audio.
+                      "node.dont-fallback" = true;
+                      "node.linger" = true;
                     };
                     "source.props" = {
                       "node.name" = "echo_cancel.source";
@@ -238,7 +270,7 @@
                     }
                   ];
                 };
-              } // preferredSourceConfig // bluetoothPriorityConfig;
+              } // preferredSourceConfig // bluetoothPriorityConfig // disabledSourceConfig;
             };
           };
         };
