@@ -125,12 +125,27 @@
             port = cfg.port;
           };
 
+          # Upstream creates dataDir via tmpfiles, which can run before a `nofail` mount and
+          # isn't re-run when the disk changes. This must be its own unit: comfyui.service has
+          # BindPaths=dataDir, so even a "+" ExecStartPre fails there while dataDir is missing.
+          systemd.services.comfyui-data-dir = {
+            description = "Create ${cfg.dataDir}";
+            requiredBy = [ "comfyui.service" ];
+            before = [ "comfyui.service" ];
+            unitConfig.RequiresMountsFor = [ cfg.dataDir ];
+            serviceConfig = {
+              Type = "oneshot";
+              ExecStart = "${pkgs.coreutils}/bin/install -d -m 0700 -o comfyui -g comfyui ${cfg.dataDir}";
+            };
+          };
+
           systemd.services.comfyui-models = lib.mkIf (cfg.models != [ ]) {
             description = "Download ComfyUI models into ${cfg.dataDir}/models";
             wantedBy = [ "multi-user.target" ];
             wants = [ "network-online.target" ];
+            requires = [ "comfyui-data-dir.service" ];
             path = with pkgs; [ coreutils curl ];
-            after = [ "network-online.target" "comfyui.service" ];
+            after = [ "network-online.target" "comfyui-data-dir.service" "comfyui.service" ];
             serviceConfig = {
               # simple + RemainAfterExit: `switch` doesn't block on multi-GB downloads, and a
               # changed model list still restarts the unit.

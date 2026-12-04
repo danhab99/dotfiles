@@ -113,6 +113,15 @@
               OLLAMA_MODELS = cfg.repoDir;
             };
           };
+
+          # Upstream never creates a custom modelsDir. Do it at service start, not via
+          # tmpfiles, which can run before a `nofail` mount. "+" = as root, unsandboxed.
+          systemd.services.ollama = {
+            unitConfig.RequiresMountsFor = [ cfg.repoDir ];
+            serviceConfig.ExecStartPre = [
+              "+${pkgs.coreutils}/bin/install -d -m 0700 -o ollama -g ollama ${cfg.repoDir}"
+            ];
+          };
         };
       };
   };
