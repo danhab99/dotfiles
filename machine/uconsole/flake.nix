@@ -48,7 +48,6 @@
     libreoffice.url = "path:../../subflakes/libreoffice";
     meshtastic.url = "path:../../subflakes/meshtastic";
     mk.url = "path:../../subflakes/mk";
-    my-packages.url = "path:../../subflakes/my-packages";
     n8n.url = "path:../../subflakes/n8n";
     neovim.url = "path:../../subflakes/neovim";
     nextjs.url = "path:../../subflakes/nextjs";

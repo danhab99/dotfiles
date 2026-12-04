@@ -45,7 +45,6 @@
     meshtastic.url = "path:../../subflakes/meshtastic";
     mk.url = "path:../../subflakes/mk";
     my-nix-flake.url = "path:../../subflakes/my-nix-flake";
-    my-packages.url = "path:../../subflakes/my-packages";
     n8n.url = "path:../../subflakes/n8n";
     neovim.url = "path:../../subflakes/neovim";
     nextjs.url = "path:../../subflakes/nextjs";
