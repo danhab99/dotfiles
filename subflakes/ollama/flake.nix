@@ -42,7 +42,7 @@
         packages = with pkgs; [
           aichat
           argc
-          (import nixpkgs-crewai { inherit (pkgs) system; }).crewai
+          (import nixpkgs-crewai { inherit (pkgs.stdenv.hostPlatform) system; }).crewai
         ];
 
         nixos = {
@@ -99,7 +99,7 @@
             package = if cfg.enableGpu then pkgs.ollama-cuda else pkgs.ollama-cpu;
 
             loadModels = cfg.models;
-            models = cfg.repoDir;
+            modelsDir = cfg.repoDir;
 
             host = "0.0.0.0";
             user = "ollama";

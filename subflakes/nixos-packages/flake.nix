@@ -35,7 +35,7 @@
           totp-cli
           transmission_4-gtk
           tree
-          unixODBCDrivers.msodbcsql17
+          unixodbcDrivers.msodbcsql17
           vlc
           webcamoid
           websocat

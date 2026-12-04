@@ -18,7 +18,15 @@
 
         homeManager = {
           imports = [
-            adirofi.homeManagerModules.default
+            # The fork still uses pkgs.stdenv.isLinux and pkgs.xorg.xrandr (both deprecated).
+            # Hand it the new names; drop this wrapper once danhab99/rofi is updated.
+            ({ config, lib, pkgs, ... }@args:
+              adirofi.homeManagerModules.default (args // {
+                pkgs = pkgs // {
+                  stdenv = pkgs.stdenv // { inherit (pkgs.stdenv.hostPlatform) isLinux; };
+                  xorg = pkgs.xorg // { inherit (pkgs) xrandr; };
+                };
+              }))
           ];
 
           programs.rofi-adi1090x = {

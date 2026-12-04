@@ -13,8 +13,8 @@
       { pkgs, duh, ... }:
       {
         packages = with pkgs; [
-          duh.packages.${pkgs.system}.duh # `duh`
-          duh.packages.${pkgs.system}.studio # `duh-studio`
+          duh.packages.${pkgs.stdenv.hostPlatform.system}.duh # `duh`
+          duh.packages.${pkgs.stdenv.hostPlatform.system}.studio # `duh-studio`
         ];
 
         homeManager = { };

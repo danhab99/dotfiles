@@ -24,7 +24,7 @@
 
         xInputGuard = pkgs.writeShellScript "x-input-guard" ''
           export PATH="${lib.makeBinPath [
-            pkgs.xorg.xinput
+            pkgs.xinput
             pkgs.coreutils
             pkgs.gnused
             pkgs.gnugrep
@@ -40,8 +40,8 @@
 
         seizureWatchdog = pkgs.writeShellScript "display-seizure-watchdog" ''
           export PATH="${lib.makeBinPath [
-            pkgs.xorg.xinput
-            pkgs.xorg.xrandr
+            pkgs.xinput
+            pkgs.xrandr
             pkgs.coreutils
             pkgs.gnused
             pkgs.gnugrep

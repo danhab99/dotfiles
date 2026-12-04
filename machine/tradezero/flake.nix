@@ -420,10 +420,10 @@
             # from a sibling output before autorandr applies the profile.
             autorandr.hooks.predetect."ensure-1080p" = ''
               set -eu
-              ${pkgs.xorg.xrandr}/bin/xrandr --query \
+              ${pkgs.xrandr}/bin/xrandr --query \
                 | ${pkgs.gawk}/bin/awk '/^DP-[0-9]+-[0-9]/ connected/ { print $1 }' \
                 | while read -r out; do
-                    ${pkgs.xorg.xrandr}/bin/xrandr --addmode "$out" 1920x1080 2>/dev/null || true
+                    ${pkgs.xrandr}/bin/xrandr --addmode "$out" 1920x1080 2>/dev/null || true
                   done
             '';
 

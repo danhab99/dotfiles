@@ -59,7 +59,7 @@
         # separate cudaSupport instantiation just for this package, from a pinned nixpkgs,
         # instead of flipping that flag globally.
         comfyuiPkgs = import nixpkgs-comfyui {
-          inherit (pkgs) system;
+          inherit (pkgs.stdenv.hostPlatform) system;
           config = {
             allowUnfree = true;
             cudaSupport = cfg.enableGpu;

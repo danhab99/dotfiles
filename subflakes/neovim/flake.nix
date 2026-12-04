@@ -168,7 +168,7 @@
             withPython3 = true;
             defaultEditor = true;
 
-            extraLuaConfig = builtins.readFile ./lua/neovim.lua;
+            initLua = builtins.readFile ./lua/neovim.lua;
           };
         };
       };

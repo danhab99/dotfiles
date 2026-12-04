@@ -17,6 +17,7 @@
             package = pkgs.symlinkJoin {
               name = "vscode-fhs-wrapped";
               paths = [ pkgs.vscode-fhs ];
+              meta.mainProgram = "code";
               buildInputs = [ pkgs.makeWrapper ];
               postBuild = ''
                 wrapProgram $out/bin/code --prefix PATH : ${pkgs.lib.makeBinPath [ pkgs.xdg-utils ]}

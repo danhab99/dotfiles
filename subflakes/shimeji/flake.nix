@@ -26,7 +26,7 @@
 
     output = { lib, pkgs, shimeji-rs, cfg, ... }:
       let
-        shimeji-package = shimeji-rs.packages.${pkgs.system}.default;
+        shimeji-package = shimeji-rs.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
         # shimeji-rs wants <pack-dir>/conf/{actions,behaviors}.xml plus a
         # flat <pack-dir>/img/*.png. The character pack checked into
