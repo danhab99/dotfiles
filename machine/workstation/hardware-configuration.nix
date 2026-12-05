@@ -52,7 +52,7 @@
   };
 
   fileSystems."/home" = {
-    device = "/dev/disk/by-uuid/0c8203ff-b8be-4907-afb5-84fa6fb151c4";
+    device = "/dev/disk/by-uuid/af5243cb-4e2b-4a3c-b6f0-a205b3e7b38b";
     fsType = "ext4";
     options = [ "noatime" ];
   };
@@ -64,7 +64,7 @@
   };
 
   fileSystems."/data" = {
-    device = "/dev/disk/by-uuid/af5243cb-4e2b-4a3c-b6f0-a205b3e7b38b";
+    device = "/dev/disk/by-uuid/0c8203ff-b8be-4907-afb5-84fa6fb151c4";
     fsType = "ext4";
     options = [ "noatime" "nofail" "x-systemd.device-timeout=30" ];
   };
