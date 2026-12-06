@@ -238,7 +238,7 @@
               urxvt*transparent: true
               urxvt*tintColor: #525252
             '';
-            fontSize = 21;
+            fontSize = 23;
             serverConfig = ''
               Section "Device"
                 Identifier "GPU0"
