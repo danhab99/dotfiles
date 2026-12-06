@@ -37,13 +37,28 @@
           };
         };
 
-        nixos = {
-          services.geoclue2 = {
-            enable = true;
-            enableWifi = true;
-            submitData = false;
+        nixos =
+          let
+            # geoclue >= 2.7 needs an [ip] section to enable GeoIP; the NixOS
+            # module doesn't generate one, so wired-only machines never get a
+            # location. "ichnaea" reuses the wifi source's URL (beaconDB),
+            # which falls back to IP lookup when no wifi APs are visible.
+            ipConf = ''
+              [ip]
+              enable=true
+              method=ichnaea
+            '';
+          in
+          {
+            services.geoclue2 = {
+              enable = true;
+              enableWifi = true;
+              submitData = false;
+            };
+
+            environment.etc."geoclue/conf.d/90-ip.conf".text = ipConf;
+            systemd.services.geoclue.restartTriggers = [ ipConf ];
           };
-        };
       };
   };
 }
