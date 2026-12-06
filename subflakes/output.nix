@@ -184,14 +184,14 @@ let
                 };
               };
 
-            config = lib.mkIf cfg.enable (
+            # mkMerge, not `//`: a shallow merge would drop e.g. a subflake's
+            # environment.* whenever we add environment.systemPackages here.
+            config = lib.mkIf cfg.enable (lib.mkMerge [
               nixosCfg
-              // droidCfg
-              // {
-                environment.systemPackages = packages;
-              }
-              // homeManagerConfig
-            );
+              droidCfg
+              { environment.systemPackages = packages; }
+              homeManagerConfig
+            ]);
           };
 
         mkHmModule =
@@ -210,12 +210,10 @@ let
                 enable = lib.mkEnableOption name;
               };
 
-            config = lib.mkIf cfg.enable (
+            config = lib.mkIf cfg.enable (lib.mkMerge [
               hm
-              // {
-                home.packages = packages;
-              }
-            );
+              { home.packages = packages; }
+            ]);
           };
       in
       {
