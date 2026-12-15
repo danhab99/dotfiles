@@ -151,6 +151,31 @@
           };
         };
 
+        # Hide the raw AEC input mic from every app while keeping it usable as
+        # the echo canceller's capture target. Audio/Source/Internal is
+        # WirePlumber's own class for capture nodes only PipeWire-internal
+        # streams should consume (monitors/alsa.lua uses it for split-PCM HW
+        # nodes): pipewire-pulse only lists Audio/Source, Audio/Source/Virtual
+        # and Audio/Duplex, and default-nodes never picks /Internal as the
+        # default source. WirePlumber still makes it a linkable output, so
+        # echo_cancel.capture's explicit node.target keeps linking to it.
+        # (node.disabled would remove the node and break AEC.)
+        hiddenAecTargetConfig =
+          lib.optionalAttrs (cfg.enableEchoCancel && cfg.echoCancelCaptureTarget != null) {
+            "55-hide-aec-capture-target" = {
+              "monitor.alsa.rules" = [
+                {
+                  matches = [
+                    { "node.name" = cfg.echoCancelCaptureTarget; }
+                  ];
+                  actions.update-props = {
+                    "media.class" = "Audio/Source/Internal";
+                  };
+                }
+              ];
+            };
+          };
+
         # monitor.mode: tap the default sink's monitor (no virtual sink to
         # force apps through). Apps should record from echo_cancel.source.
         echoCancelModule = lib.optionalAttrs cfg.enableEchoCancel {
@@ -270,7 +295,8 @@
                     }
                   ];
                 };
-              } // preferredSourceConfig // bluetoothPriorityConfig // disabledSourceConfig;
+              } // preferredSourceConfig // bluetoothPriorityConfig // disabledSourceConfig
+                // hiddenAecTargetConfig;
             };
           };
         };
