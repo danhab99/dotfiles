@@ -200,21 +200,24 @@
           ranger.enable = true;
           audio = {
             enable = true;
+            # BlueZ stays up for non-audio devices; locked mode creates no
+            # Bluetooth audio nodes.
             enableBluetooth = true;
-            # At-home desk mic; Galaxy Buds (any bluez) still rank higher when connected.
-            preferredSourceMatch = "~alsa_input.usb-046d_C270.*";
-            # WebRTC AEC: apps should use "Echo Cancelled Microphone" (auto-preferred
-            # over raw C270). Capture is pinned to the C270 so AEC does not loop.
-            enableEchoCancel = true;
-            echoCancelCaptureTarget = "alsa_input.usb-046d_C270_HD_WEBCAM_B238AF60-02.mono-fallback";
-            # Never usable at the desk: built-in laptop mic and the dock's own
-            # mic jack. Fewer phantom "which mic?" choices in Teams/Firefox.
-            # Buds (bluez_input, priority 2500) and echo_cancel.source (2300)
-            # are the only mics apps should ever see here.
-            disabledSourceMatches = [
-              "~alsa_input.pci-.*"
-              "~alsa_input.usb-Lenovo_.*"
-            ];
+            # Apps get exactly one speaker and one mic: the echo-cancelled
+            # pair over the ThinkPad's built-in speaker and mic (same codec
+            # clock, so AEC works). Every other card, BT audio device, and
+            # sink monitor is hidden; runtime device choices aren't kept.
+            locked = {
+              enable = true;
+              card = "alsa_card.pci-0000_00_1f.3";
+              sink = "alsa_output.pci-0000_00_1f.3.analog-stereo";
+              source = "alsa_input.pci-0000_00_1f.3.analog-stereo";
+              # 0.25 in wpctl = Capture +23.25 dB, Internal Mic Boost 0 dB.
+              # Measured with the speaker at 100% playing -1 dBFS noise:
+              # 0.4 clipped 20% of raw mic samples, 0.3 1.1%, 0.25 0.03%.
+              # Any boost step clips on the codec's ~140 Hz hum floor.
+              sourceVolume = 0.015625;
+            };
           };
           obs.enable = true;
           nightshift.enable = true;
@@ -229,7 +232,8 @@
           redshift.enable = true;
           vox = {
             enable = true;
-            inputMic = "alsa_input.pci-0000_00_1f.3.analog-stereo";
+            # Raw mic is hidden from Pulse clients (ffmpeg -f pulse) in locked audio.
+            inputMic = "echo_cancel.source";
           };
           nginx.enable = true;
           fortivpn = {

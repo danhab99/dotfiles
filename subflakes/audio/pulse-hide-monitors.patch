@@ -1,0 +1,16 @@
+--- a/src/modules/module-protocol-pulse/manager.c	2026-12-15 10:50:10.644347778 -0500
++++ b/src/modules/module-protocol-pulse/manager.c	2026-12-15 10:50:10.663828766 -0500
+@@ -973,6 +973,13 @@
+ 
+ bool pw_manager_object_is_monitor(struct pw_manager_object *o)
+ {
++	/* nixos/audio: never expose "Monitor of <sink>" sources to Pulse
++	 * clients, so browsers list only real microphones. */
++	return false;
++}
++
++static inline bool pw_manager_object_is_monitor_unpatched(struct pw_manager_object *o)
++{
+ 	const char *str;
+ 	return spa_streq(o->type, PW_TYPE_INTERFACE_Node) &&
+ 		o->props != NULL &&

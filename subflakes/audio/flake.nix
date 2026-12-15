@@ -50,6 +50,42 @@
               Pin this so AEC does not try to listen to its own virtual source.
             '';
           };
+          # Exactly one speaker and one mic, both decided here, always behind
+          # WebRTC echo cancellation. Apps see a single sink and a single
+          # source (the echo-cancelled pair); every other ALSA card, every
+          # Bluetooth audio device, and every "Monitor of ..." source is
+          # hidden or never created. WirePlumber does not remember runtime
+          # device choices, so nothing set in an app or pavucontrol survives a
+          # restart. Mutually exclusive with the preference/echo options above.
+          locked = {
+            enable = mkEnableOption "fixed single speaker + single mic, always echo-cancelled";
+            card = mkOption {
+              type = types.str;
+              example = "alsa_card.pci-0000_00_1f.3";
+              description = "ALSA device.name of the only sound card left enabled.";
+            };
+            sink = mkOption {
+              type = types.str;
+              example = "alsa_output.pci-0000_00_1f.3.analog-stereo";
+              description = "ALSA node.name of the speaker. Hidden from apps; fed by the echo-cancel sink.";
+            };
+            source = mkOption {
+              type = types.str;
+              example = "alsa_input.pci-0000_00_1f.3.analog-stereo";
+              description = "ALSA node.name of the mic. Hidden from apps; read by the echo canceller.";
+            };
+            sourceVolume = mkOption {
+              type = types.float;
+              default = 0.064;
+              description = ''
+                Hardware mic route volume set at every start. Linear: the cube
+                of the value wpctl/pavucontrol show (WirePlumber's own sink
+                default 0.064 is 0.4 in wpctl). Keep the codec's boost stage
+                off and the raw mic unclipped at full speaker volume, or the
+                echo becomes non-linear and AEC can't remove it.
+              '';
+            };
+          };
           # enableJACK = lib.mkEnableOption "enableJACK";
         };
 
@@ -122,7 +158,7 @@
           };
         };
 
-        bluetoothPriorityConfig = lib.optionalAttrs cfg.enableBluetooth {
+        bluetoothPriorityConfig = lib.optionalAttrs (cfg.enableBluetooth && !lk.enable) {
           "53-prefer-bluetooth" = {
             "monitor.bluez.rules" = [
               {
@@ -175,6 +211,138 @@
               ];
             };
           };
+
+        lk = cfg.locked;
+
+        # Locked mode, WirePlumber side. Within one rules array every matching
+        # rule is applied in order, so the catch-alls come first and the
+        # keepers re-enable themselves after.
+        lockedWireplumberConfig = lib.optionalAttrs lk.enable {
+          "50-locked-devices" = {
+            "monitor.alsa.rules" = [
+              # Every sound card off (docks, webcams, USB headsets, anything
+              # plugged in later)...
+              {
+                matches = [{ "device.name" = "~alsa_card.*"; }];
+                actions.update-props."device.disabled" = true;
+              }
+              # ...except the one we use.
+              {
+                matches = [{ "device.name" = lk.card; }];
+                actions.update-props."device.disabled" = false;
+              }
+              # Every ALSA node on it off (HDMI/DP outputs, alt inputs)...
+              {
+                matches = [{ "node.name" = "~alsa_.*"; }];
+                actions.update-props."node.disabled" = true;
+              }
+              # ...except the speaker and mic, which stay alive but are
+              # reclassified /Internal: WirePlumber still links the echo
+              # canceller to them, while pipewire-pulse (Firefox/Teams) never
+              # lists them and default-nodes never picks them.
+              {
+                matches = [{ "node.name" = lk.sink; }];
+                actions.update-props = {
+                  "node.disabled" = false;
+                  "media.class" = "Audio/Sink/Internal";
+                };
+              }
+              {
+                matches = [{ "node.name" = lk.source; }];
+                actions.update-props = {
+                  "node.disabled" = false;
+                  "media.class" = "Audio/Source/Internal";
+                };
+              }
+            ];
+
+            # No Bluetooth audio nodes at all (headsets would be a 2nd
+            # sink/source). The BlueZ daemon itself is left to enableBluetooth.
+            # (Also BLE MIDI, previously a hand-made ~/.config override.)
+            "wireplumber.profiles".main = {
+              "hardware.bluetooth" = "disabled";
+              "monitor.bluez-midi" = "disabled";
+            };
+
+            # Config, not runtime state, decides devices: don't restore
+            # remembered profiles/ports/defaults/stream targets, and don't let
+            # metadata (pavucontrol, pactl move-*) re-route streams.
+            "wireplumber.settings" = {
+              "device.restore-profile" = false;
+              "device.restore-routes" = false;
+              "node.restore-default-targets" = false;
+              "node.stream.restore-target" = false;
+              "linking.allow-moving-streams" = false;
+              # Hardware speaker gain pinned at 100%; user volume is the
+              # echo-cancel sink's (software, pre-AEC, so the reference
+              # stays exact).
+              "device.routes.default-sink-volume" = 1.0;
+              # Mic hardware gain, applied fresh every start (routes aren't
+              # restored). WirePlumber's own default here is 1.0, which ACP
+              # maps to max capture + max boost.
+              "device.routes.default-source-volume" = lk.sourceVolume;
+            };
+          };
+        };
+
+        # Locked mode, PipeWire side: sink mode (not monitor.mode). Apps play
+        # into echo_cancel.sink, which is the AEC reference and plays out to
+        # the fixed speaker; apps record from echo_cancel.source, cancelled
+        # from the fixed mic. Speaker and mic share one codec clock, so AEC
+        # has no cross-device drift to fight.
+        lockedEchoCancelModule = lib.optionalAttrs lk.enable {
+          "60-echo-cancel" = {
+            "context.modules" = [
+              {
+                name = "libpipewire-module-echo-cancel";
+                args = {
+                  "library.name" = "aec/libspa-aec-webrtc";
+                  "aec.args" = {
+                    "webrtc.gain_control" = false;
+                    "webrtc.high_pass_filter" = true;
+                    "webrtc.noise_suppression" = true;
+                  };
+                  # Both hardware ends: pinned, and if missing stay unlinked
+                  # rather than fall back to some other device.
+                  "capture.props" = {
+                    "node.name" = "echo_cancel.capture";
+                    "node.description" = "Echo Cancel Capture";
+                    "target.object" = lk.source;
+                    "node.dont-fallback" = true;
+                    "node.linger" = true;
+                  };
+                  "playback.props" = {
+                    "node.name" = "echo_cancel.playback";
+                    "node.description" = "Echo Cancel Playback";
+                    "target.object" = lk.sink;
+                    "node.dont-fallback" = true;
+                    "node.linger" = true;
+                  };
+                  "source.props" = {
+                    "node.name" = "echo_cancel.source";
+                    "node.description" = "Microphone (echo cancelled)";
+                    "priority.session" = 2000;
+                    "priority.driver" = 2000;
+                  };
+                  "sink.props" = {
+                    "node.name" = "echo_cancel.sink";
+                    "node.description" = "Speakers (echo cancelled)";
+                    "priority.session" = 2000;
+                    "priority.driver" = 2000;
+                  };
+                };
+              }
+            ];
+          };
+        };
+
+        # pipewire-pulse lists a "Monitor of <sink>" source for every
+        # Audio/Sink, with no config switch (manager.c
+        # pw_manager_object_is_monitor), and Firefox shows those as mics
+        # (bugzilla 1902436). Only the services use this package.
+        lockedPipewire = pkgs.pipewire.overrideAttrs (old: {
+          patches = (old.patches or [ ]) ++ [ ./pulse-hide-monitors.patch ];
+        });
 
         # monitor.mode: tap the default sink's monitor (no virtual sink to
         # force apps through). Apps should record from echo_cancel.source.
@@ -230,7 +398,7 @@
           pulseaudioFull
         ];
 
-        homeManager = lib.optionalAttrs cfg.enableEchoCancel {
+        homeManager = lib.optionalAttrs (cfg.enableEchoCancel && !lk.enable) {
           # Sticky WirePlumber defaults can keep the built-in mic selected even
           # when echo_cancel.source has higher priority. Re-assert after login.
           systemd.user.services.echo-cancel-default-source = {
@@ -268,13 +436,27 @@
 
           security.rtkit.enable = true;
 
+          assertions = [
+            {
+              assertion = !lk.enable || (
+                !cfg.enableEchoCancel
+                && cfg.echoCancelCaptureTarget == null
+                && cfg.preferredSourceMatch == null
+                && cfg.disabledSourceMatches == [ ]
+              );
+              message = "audio.locked replaces enableEchoCancel/echoCancelCaptureTarget/preferredSourceMatch/disabledSourceMatches; unset them.";
+            }
+          ];
+
           services.pipewire = {
             enable = true;
             alsa.enable = true;
             alsa.support32Bit = true;
             pulse.enable = true;
 
-            extraConfig.pipewire = echoCancelModule;
+            package = lib.mkIf lk.enable lockedPipewire;
+
+            extraConfig.pipewire = echoCancelModule // lockedEchoCancelModule;
 
             wireplumber = {
               enable = true;
@@ -296,7 +478,7 @@
                   ];
                 };
               } // preferredSourceConfig // bluetoothPriorityConfig // disabledSourceConfig
-                // hiddenAecTargetConfig;
+                // hiddenAecTargetConfig // lockedWireplumberConfig;
             };
           };
         };
