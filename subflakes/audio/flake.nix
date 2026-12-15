@@ -292,6 +292,20 @@
         # has no cross-device drift to fight.
         lockedEchoCancelModule = lib.optionalAttrs lk.enable {
           "60-echo-cancel" = {
+            # Pin the graph to exactly one WebRTC block (10 ms = 480 frames).
+            # The module emits one 480-frame buffer per block
+            # (module-echo-cancel.c process()), so any other quantum
+            # leaves part of every cycle empty: at the default (its 480
+            # request rounded down to power-of-two 256) the cancelled mic
+            # had ~20 audible dropouts/s and the ALSA ends xrun'd ~75/s;
+            # forced to 960 the gaps remained. At 480: zero gaps and no
+            # xrun growth on any node.
+            "context.properties" = {
+              "clock.power-of-two-quantum" = false;
+              "default.clock.quantum" = 480;
+              "default.clock.min-quantum" = 480;
+              "default.clock.max-quantum" = 480;
+            };
             "context.modules" = [
               {
                 name = "libpipewire-module-echo-cancel";
