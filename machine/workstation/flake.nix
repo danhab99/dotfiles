@@ -278,7 +278,10 @@
           neovim.enable = true;
           ranger.enable = true;
           rtlsdr.enable = true;
-          nvidia.enable = true;
+          nvidia = {
+            enable = true;
+            faultReboot.enable = true;
+          };
           obs.enable = true;
           vbox.enable = true;
           audio = {
