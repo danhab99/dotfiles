@@ -42,15 +42,15 @@
         "rust-overlay-intel-mac": "rust-overlay-intel-mac"
       },
       "locked": {
-        "lastModified": 1797293725,
-        "narHash": "sha256-4qt33mB+LuxB80IHFX2NPaYmR+FWY/7BaI5N9NkXvtc=",
-        "owner": "danhab99",
+        "lastModified": 1796597932,
+        "narHash": "sha256-9W7xvtQK63BvsnFZ9JuHq7yC8KCoGMzeQTApImnAh74=",
+        "owner": "duh-vcs",
         "repo": "duh",
-        "rev": "727fb63b795b1bff5c7690e8014155a25031fb05",
+        "rev": "4015e189a0e622ef325c24c4e6e6bd86db5bdd97",
         "type": "github"
       },
       "original": {
-        "owner": "danhab99",
+        "owner": "duh-vcs",
         "ref": "main",
         "repo": "duh",
         "type": "github"

@@ -249,6 +249,7 @@
           kvm-switch.enable = true;
           claude.enable = true;
           libreoffice.enable = true;
+          duh.enable = true;
 
           all-packages.enable = true;
           nixos-packages.enable = true;

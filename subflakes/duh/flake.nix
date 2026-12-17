@@ -3,7 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    duh.url = "github:danhab99/duh/main";
+    duh.url = "github:duh-vcs/duh/main";
   };
 
   outputs = inputs: import ../output.nix inputs {
