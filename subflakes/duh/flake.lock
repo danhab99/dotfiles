@@ -37,14 +37,16 @@
         "flake-utils": "flake-utils",
         "nix-appimage": "nix-appimage",
         "nixpkgs": "nixpkgs",
-        "rust-overlay": "rust-overlay"
+        "nixpkgs-intel-mac": "nixpkgs-intel-mac",
+        "rust-overlay": "rust-overlay",
+        "rust-overlay-intel-mac": "rust-overlay-intel-mac"
       },
       "locked": {
-        "lastModified": 1796422584,
-        "narHash": "sha256-Cd/vleVx2Ro7LnKc/qAppySyDkMawGb4vvmvQpALuaQ=",
+        "lastModified": 1797293725,
+        "narHash": "sha256-4qt33mB+LuxB80IHFX2NPaYmR+FWY/7BaI5N9NkXvtc=",
         "owner": "danhab99",
         "repo": "duh",
-        "rev": "4240529e2dbfe1057224de7220cae4f4b127786f",
+        "rev": "727fb63b795b1bff5c7690e8014155a25031fb05",
         "type": "github"
       },
       "original": {
@@ -133,6 +135,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-intel-mac": {
+      "locked": {
+        "lastModified": 1780243769,
+        "narHash": "sha256-x5UQuRsH3MqI0U9afaXSNqzTPSeZlRLvFAav2Ux1pNw=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "331800de5053fcebacf6813adb5db9c9dca22a0c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "331800de5053fcebacf6813adb5db9c9dca22a0c",
+        "type": "github"
+      }
+    },
     "nixpkgs_2": {
       "locked": {
         "lastModified": 1744536153,
@@ -151,11 +169,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1794890597,
-        "narHash": "sha256-lME2lHoDHAaSHP3/okgiVoJ0icVEvsQH8LeU3We7tcc=",
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "04906337b6d53e8bb0eaf0470ae9f070a4d4eb55",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
         "type": "github"
       },
       "original": {
@@ -186,6 +204,28 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "rust-overlay-intel-mac": {
+      "inputs": {
+        "nixpkgs": [
+          "duh",
+          "nixpkgs-intel-mac"
+        ]
+      },
+      "locked": {
+        "lastModified": 1780802404,
+        "narHash": "sha256-bGtIUeLb0yChX4h6hB40OOCwcYhcpQZHXSDvZGdWgeM=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "8e596a8430f2ce54d55c742198187d6945a5501e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "8e596a8430f2ce54d55c742198187d6945a5501e",
         "type": "github"
       }
     },
