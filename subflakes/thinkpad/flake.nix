@@ -12,6 +12,36 @@
       { lib }:
       {
         enableLoudFan = lib.mkEnableOption "loud fan";
+
+        # Tune live first (resets on logout), then copy values here:
+        #   xinput set-prop "TPPS/2 Synaptics TrackPoint" "libinput Accel Profile Enabled" 0 1 0   # flat
+        #   xinput set-prop "TPPS/2 Synaptics TrackPoint" "libinput Accel Speed" 0.3
+        #   echo 160 | sudo tee /sys/devices/platform/i8042/serio1/sensitivity
+        trackpoint = {
+          accelProfile = lib.mkOption {
+            type = lib.types.enum [ "flat" "adaptive" ];
+            default = "flat";
+            description = ''
+              libinput accel profile for the TrackPoint only. The adaptive default
+              amplifies the stick's pressure noise into jumps; flat maps pressure
+              linearly to speed, which is steadier for small precise moves.
+            '';
+          };
+          accelSpeed = lib.mkOption {
+            type = lib.types.str;
+            default = "0.0";
+            description = "libinput Accel Speed for the TrackPoint, -1.0 .. 1.0.";
+          };
+          sensitivity = lib.mkOption {
+            type = lib.types.nullOr (lib.types.ints.between 1 255);
+            default = null;
+            description = ''
+              psmouse trackpoint sensitivity (kernel default 128). null leaves it alone.
+              Synaptics TrackPoints only expose sensitivity/press_to_select, so the
+              stock hardware.trackpoint module (IBM attrs, IBM name match) is a no-op here.
+            '';
+          };
+        };
       };
 
     output =
@@ -192,7 +222,22 @@
 
           services.udev.extraRules = ''
             SUBSYSTEM=="leds", KERNEL=="platform::micmute", MODE="0664", GROUP="input"
+          '' + lib.optionalString (cfg.trackpoint.sensitivity != null) ''
+            ACTION=="add|change", SUBSYSTEM=="input", ATTR{name}=="*TrackPoint*", ATTR{device/sensitivity}="${toString cfg.trackpoint.sensitivity}"
           '';
+
+          # Per-device so external mice and the touchpad keep their own settings.
+          # mkAfter: must follow the libinput catch-all InputClass to override it.
+          services.xserver.inputClassSections = lib.mkAfter [
+            ''
+              Identifier "thinkpad trackpoint"
+              MatchIsPointer "on"
+              MatchProduct "TrackPoint"
+              MatchDriver "libinput"
+              Option "AccelProfile" "${cfg.trackpoint.accelProfile}"
+              Option "AccelSpeed" "${cfg.trackpoint.accelSpeed}"
+            ''
+          ];
 
           services.udev.packages =
             let

@@ -9,6 +9,12 @@
 
 *.renderFont: true
 
+! Pin cursor theme/size. Without this, libXcursor/Electron fall back to
+! (smaller screen dimension / 48), which on the combined multi-monitor X
+! screen (4480x2520) gives ~52px -> Adwaita 48px cursors in Electron apps.
+Xcursor.theme: Adwaita
+Xcursor.size: 24
+
 *foreground: #eff0eb
 *background: #0d0e12
 *cursorColor: #97979b
