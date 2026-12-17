@@ -120,7 +120,6 @@
             };
 
             plugins = with pkgs.vimPlugins; [
-              CopilotChat-nvim
               blamer-nvim
               coc-clangd
               coc-css

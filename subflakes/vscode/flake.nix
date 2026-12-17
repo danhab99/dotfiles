@@ -28,7 +28,6 @@
 
             profiles.default = {
               extensions = with pkgs.vscode-extensions; [
-                github.copilot
                 jnoortheen.nix-ide
                 ms-python.vscode-pylance
                 vscodevim.vim

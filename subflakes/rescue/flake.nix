@@ -14,7 +14,6 @@
         "all" = {
           packages = with pkgs; [
             busybox
-            copilot
             curl
             downloadNixos
             git
