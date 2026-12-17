@@ -39,6 +39,8 @@
           vlc
           webcamoid
           websocat
+          wine
+          wine64
         ];
 
         nixos = {
